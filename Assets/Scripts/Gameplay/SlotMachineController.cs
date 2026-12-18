@@ -4,6 +4,7 @@ using SlotGame.Audio;
 using SlotGame.Core;
 using SlotGame.UI;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace SlotGame.Gameplay
@@ -128,6 +129,7 @@ namespace SlotGame.Gameplay
         /// <summary>SPIN button, lever and Space all land here. Pressing again while spinning slams the reels.</summary>
         public void OnSpinPressed()
         {
+            ClearUiSelection();
             if (!enabled || popup.IsOpen) return;
 
             switch (state)
@@ -145,6 +147,7 @@ namespace SlotGame.Gameplay
 
         private void OnBetUp()
         {
+            ClearUiSelection();
             if (!CanChangeBet()) return;
             betSelector.Increase();
             PlayClick();
@@ -152,6 +155,7 @@ namespace SlotGame.Gameplay
 
         private void OnBetDown()
         {
+            ClearUiSelection();
             if (!CanChangeBet()) return;
             betSelector.Decrease();
             PlayClick();
@@ -159,6 +163,7 @@ namespace SlotGame.Gameplay
 
         private void OnExitPressed()
         {
+            ClearUiSelection();
             if (state != MachineState.Idle) return;
             PlayClick();
             popup.Show("Leave the slot machine?\nYour credits are saved.", QuitGame, null);
@@ -373,6 +378,15 @@ namespace SlotGame.Gameplay
 #else
             Application.Quit();
 #endif
+        }
+
+        /// <summary>
+        /// Buttons stay "selected" after a click, and the EventSystem would then also submit them when Space is
+        /// pressed - firing a second spin input. Clearing the selection keeps Space handled in one place.
+        /// </summary>
+        private static void ClearUiSelection()
+        {
+            if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
         }
 
         private void PlayClick() => audioManager.Play(SoundId.Click);

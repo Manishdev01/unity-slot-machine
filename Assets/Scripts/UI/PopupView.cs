@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 namespace SlotGame.UI
@@ -47,6 +48,7 @@ namespace SlotGame.UI
             onYes = null;
             onNo = null;
             SetVisible(false);
+            if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
             ButtonPressed?.Invoke();
             callback?.Invoke();
         }

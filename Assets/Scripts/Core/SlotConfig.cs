@@ -16,7 +16,7 @@ namespace SlotGame.Core
         [SerializeField] private int[] betOptions = { 10, 50, 100 };
 
         [Header("Progressive Jackpot")]
-        [SerializeField, Min(0)] private int jackpotSeed = 1000;
+        [SerializeField, Min(0)] private int jackpotSeed = 500;
         [Tooltip("Share of every paid bet that is added to the progressive jackpot.")]
         [SerializeField, Range(0f, 0.25f)] private float jackpotContribution = 0.05f;
 
